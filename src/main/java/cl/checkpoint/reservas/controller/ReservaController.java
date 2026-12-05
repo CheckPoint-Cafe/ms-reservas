@@ -2,6 +2,7 @@ package cl.checkpoint.reservas.controller;
 
 import cl.checkpoint.reservas.model.Reserva;
 import cl.checkpoint.reservas.service.ReservaService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.http.*;
 import java.util.List;
@@ -27,12 +28,12 @@ public class ReservaController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Reserva crear(@RequestBody Reserva item) {
+    public Reserva crear(@Valid @RequestBody Reserva item) {
         return service.crear(item);
     }
 
     @PutMapping("/{id}")
-    public Reserva actualizar(@PathVariable Long id, @RequestBody Reserva item) {
+    public Reserva actualizar(@PathVariable Long id, @Valid @RequestBody Reserva item) {
         return service.actualizar(id, item);
     }
 
@@ -43,8 +44,8 @@ public class ReservaController {
     }
 
     @GetMapping("/ocupadas")
-    public java.util.List<Reserva> ocupadas(@RequestParam String fecha, @RequestParam String horario) {
-        return service.disponibles(fecha, horario);
+    public List<Reserva> ocupadas(@RequestParam String fecha, @RequestParam String horario) {
+        return service.ocupadas(fecha, horario);
     }
 
     @PatchMapping("/{id}/cancelar")
